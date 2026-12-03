@@ -28,7 +28,6 @@ npx skills add Malte-Dzierzon/doc-skill -g -y
 npx skills add <path-to>/doc-skill -g -y
 ```
 
-`-g` installs globally. Agent linking: without `-a` the CLI reuses the last selected or auto-detected agent; pass `-a <agents>` to choose explicitly (see `npx skills add --help`). Update later with `npx skills update doc-skill -g -y`.
 
 ## Skill stack
 
