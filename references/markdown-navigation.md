@@ -2,6 +2,10 @@
 
 Mechanics for §6 of `AGENT.md`: Contents, Quick links, and anchors that work on GitHub without extensions.
 
+GitHub renders its own outline from the page's headings, so a manual
+`Contents` section is only worth maintaining on substantial pages where it
+genuinely helps orientation — see `AGENT.md` §6.1.
+
 ## Contents vs. Quick links
 
 - `Contents`: numbered list of main sections plus nested bullets for key subsections. Belongs near the top of substantial pages.
@@ -51,4 +55,5 @@ From inside `docs/reference/`, go up one level: `[Usage](../usage.md)`.
 - Relative paths only; never hard-code the repository URL for internal pages.
 - After renaming a heading, grep the repo for the old fragment and update every hit in the same change.
 - After moving a file, grep for its old path and update the root README, the index, and all cross-page links.
+- Chapter moves and renames also update `docs/SUMMARY.md`; mdBook resolves the same relative links, so one consistent link set serves GitHub and the book.
 - Meaningful labels (`[Loading order](…)`), never `here` or `click here`.

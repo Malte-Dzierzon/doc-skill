@@ -8,29 +8,43 @@ Use the documentation style of [Weft](https://github.com/Weft-Rust/Weft/tree/mas
 
 The result must feel like a carefully maintained technical manual: compact entry points, focused topic pages, obvious navigation, reliable links, and examples that match the actual code.
 
+## Source hierarchy
+
+On conflict, this order wins:
+
+1. Explicit project requirements.
+2. This file (`AGENT.md`).
+3. The accompanying `references/` files.
+4. External documentation standards (Google developer style, Microsoft style, Diátaxis) as supplementary guidance.
+
 ## 1. First inspect the project
 
 Before writing documentation, inspect the repository and establish what the target project actually does.
 
 1. Read the existing `README.md`, manifests (`Cargo.toml`, `package.json`, `pyproject.toml`, `go.mod`, etc.), workspace files, configuration files, examples, tests, and relevant source modules.
 2. Identify the actual user-facing features, commands, configuration options, public APIs, execution pipeline, architecture, and supported platforms.
-3. Trace important claims to their implementation. Do not infer behavior from names alone.
+3. Trace important claims to their implementation. Follow relevant functions and call paths; do not infer behavior from names alone.
 4. Identify existing documentation and links. Preserve accurate material and improve it instead of replacing it indiscriminately.
 5. Build a short internal map of topics and decide which deserve their own page.
+6. Record actual defaults, prerequisites, and limits from code and config — never assume them.
 
-Do not invent features, flags, defaults, configuration keys, performance claims, or compatibility guarantees. Mark anything not verified in the repository as unknown instead of presenting it as fact.
+Do not invent features, flags, defaults, configuration keys, API endpoints, performance claims, compatibility guarantees, or architecture components. Mark anything not verified in the repository as unknown instead of presenting it as fact.
 
 ## 2. Design principles
 
 Follow these principles throughout the documentation:
 
-- **GitHub-native Markdown first.** The documentation must render and navigate correctly on GitHub without a custom documentation website, JavaScript, or a build step.
-- **One page, one main topic.** Split by meaningful subject, not by arbitrary word count.
+- **GitHub-native Markdown first.** The documentation must render and navigate correctly on GitHub without a custom documentation website, JavaScript, or a build step. mdBook renders these same files as a book; it never replaces them as the source.
+- **A book by default.** Substantive documentation work ships a buildable mdBook (`book.toml` + `SUMMARY.md` + `mdbook build`) alongside the Markdown, unless a skip reason from [`references/mdbook-integration.md`](references/mdbook-integration.md) §1 applies and is stated.
+- **One page, one main topic.** Split by meaningful subject, not by arbitrary word count. Separate the four Diátaxis purposes (see §3); do not mix tutorial, how-to, explanation, and reference on one page.
+- **Answer first.** Every page opens with a precise statement of purpose: what it is about, what the reader can do or learn, who it is for. No long general introductions.
 - **Small entry points, detailed reference pages.** Keep the root README concise and move in-depth explanations into `docs/`.
 - **Navigation is part of the content.** Readers must be able to find a section, jump to it, and follow related links without searching manually.
+- **Diagrams for flows.** Every documented pipeline, workflow, or process flow includes a GitHub-compatible Mermaid diagram (see [`references/diagrams.md`](references/diagrams.md)). A flow description without a diagram is incomplete.
 - **Progressive detail.** Start with the purpose and the practical answer; put edge cases, internals, and exhaustive options in later sections or dedicated reference pages.
 - **No documentation theatre.** Avoid empty pages, repeated explanations, filler introductions, decorative badges, and unnecessary diagrams.
 - **Examples must be real.** Prefer examples copied from or checked against the current codebase. Keep them minimal and runnable where possible.
+- **Learn from the best, adapt to the constraints.** Benchmark documentation decisions against established examples (Redis commands for testable references, Stripe for API structure, the Django and PostgreSQL docs for navigable depth, the Rust Book and Go by Example for progressive learning through working code, Atlassian Git tutorials and LTTng for visual explanation and version awareness, DigitalOcean for practical guides). Extract the underlying principle and adapt it to the target project's requirements and GitHub-native Markdown limits. Never copy their layouts or introduce their frameworks.
 - **Do not copy Weft's content.** The target project's terminology, commands, architecture, and file layout must come from the target project itself.
 
 ## 3. Recommended documentation layout
@@ -40,9 +54,11 @@ Use this as the starting point. Adapt it to the real feature set and omit pages 
 ```text
 README.md
 AGENT.md
+book.toml                  # book configuration (with substantive docs)
 
 docs/
 ├── README.md                 # Documentation landing page / index
+├── SUMMARY.md                # Book reading order over the same files
 ├── getting-started.md        # Installation and first successful use
 ├── usage.md                  # Common workflows and practical examples
 ├── architecture.md           # Components, data flow, and design
@@ -59,12 +75,29 @@ docs/
 
 Rules for applying this layout:
 
-- `docs/README.md` is the central documentation index. It links to every maintained page and briefly explains what each page is for.
+- `docs/README.md` is the GitHub entry point and central index; `docs/SUMMARY.md` is the book's reading order over the same files. Keep both current; the index serves browsing, the summary serves sequential reading.
 - Keep only pages supported by real project topics. Do not create placeholder files just to match the tree.
 - If a topic is small, keep it in a relevant existing page instead of creating a separate file.
 - If a reference page becomes large, split it by subsystem and add an index in that directory.
 - Do not create nested directories more than two levels deep unless the content genuinely requires it.
 - Keep filenames lowercase and use hyphens only when needed, e.g. `getting-started.md`.
+- `reference/api.md` follows the API standard in [`references/api-and-examples.md`](references/api-and-examples.md) — but only for projects with a meaningful public API. No elaborate reference for thin surfaces.
+- No documentation generator (Sphinx, MkDocs, Docusaurus, VitePress, or similar) unless the project already uses one or explicitly requests a docs website. mdBook is exempt from this rule: it renders the same canonical Markdown without a second source. Full criteria in [`references/mdbook-integration.md`](references/mdbook-integration.md) §2.
+
+### 3.1 Documentation types (Diátaxis)
+
+Assign each page exactly one of these purposes. See [`references/documentation-structure.md`](references/documentation-structure.md) for the decision aid.
+
+| Type | Answers | Example page |
+|---|---|---|
+| Tutorial | "How do I reach a first working result?" | `getting-started.md` — guided steps to first success |
+| How-to guide | "How do I solve this concrete problem?" | `usage.md`, `troubleshooting.md` — steps in order, prerequisites first |
+| Explanation | "Why is it built this way?" | `architecture.md` — components, connections, design decisions |
+| Reference | "What exactly does X accept or return?" | `reference/cli.md`, `reference/api.md` — complete, precise technical facts |
+
+Do not mix purposes on one page. A how-to names prerequisites, gives steps in order (one action per step), states the expected outcome, and documents relevant errors and limits. An explanation describes architecture and trade-offs without turning into a procedure. A reference is exhaustive and precise, not a walkthrough.
+
+Tutorials lead the reader to a working result through progressive complexity: state the desired outcome, establish prerequisites, guide through the minimum successful implementation, show the resulting behavior, explain the important underlying concepts, then link to advanced guides and reference material. Teach through small working examples; hold theory back until the reader has something practical to attach it to.
 
 ## 4. Root README structure
 
@@ -79,7 +112,7 @@ It should normally contain:
 5. A short development or contribution entry point, if relevant.
 6. License and other essential project metadata, if known.
 
-Add one prominent link to [`docs/`](docs/README.md) or directly to [`Documentation`](docs/README.md). Do not duplicate entire documentation pages in the root README.
+Add one prominent link to [`docs/`](docs/README.md) or directly to [`Documentation`](docs/README.md). Do not duplicate entire documentation pages in the root README. With substantive docs, also add a book entry: how to build locally (`mdbook serve` after installing mdBook and any wired preprocessor) plus a link to the raw Markdown index. Never invent a published book URL.
 
 ## 5. Documentation index (`docs/README.md`)
 
@@ -115,9 +148,9 @@ Do not list missing files. Every link must point to a real, maintained page.
 
 ### 6.1 Page header
 
-Every page starts with one H1, followed by a brief explanation of what the page covers and who it is for.
+Every page starts with exactly one H1, followed by a brief answer-first explanation of what the page covers and who it is for.
 
-For substantial pages, add a manually maintained `Contents` section near the top. Use numbered links for main sections and nested bullets for important subsections. Keep it useful; do not list every tiny heading.
+For substantial pages, add a manually maintained `Contents` section near the top. Use numbered links for main sections and nested bullets for important subsections. Keep it useful; do not list every tiny heading. GitHub already provides an automatic outline from headings — add a manual Contents list only where it genuinely helps navigation.
 
 ```markdown
 # Configuration
@@ -148,8 +181,9 @@ Use quick links to expose the most frequently visited sections. They complement 
 
 Use ordinary Markdown headings. GitHub automatically creates anchor IDs from headings.
 
-- Use descriptive, stable, lowercase-friendly headings.
+- Use descriptive, stable headings in sentence case: `## Configuration sources`, not `## Configuration Sources`.
 - Prefer simple headings such as `## Configuration sources` and `### Environment variables`.
+- Exactly one H1 per page. Never skip heading levels.
 - Avoid duplicate headings on the same page because their generated anchors become harder to predict.
 - Do not add custom HTML anchors unless GitHub's generated anchor cannot represent a real requirement.
 - When changing a heading, update every Contents, Quick links, and cross-page link that points to it.
@@ -186,34 +220,56 @@ Use meaningful link labels. Avoid vague labels such as `here`, `this`, or `click
 
 ### 6.5 Related links
 
-Where useful, finish a page with a small `See also` section linking to closely related material. Do not add it mechanically when the page has no meaningful related destination.
+Where useful, finish a page with a small `See also` section linking to closely related material. Child pages normally end with links to the parent section and relevant siblings. Do not add it mechanically when the page has no meaningful related destination.
 
 ## 7. Writing and technical content
 
 - Write in clear, direct technical English unless the existing project documentation consistently uses another language.
-- Explain a term before relying on it. Use one name for each concept throughout the docs.
+- Prefer active voice: "The server checks the action", not "The action is checked".
+- Write short, unambiguous sentences — one idea each. Cut filler words and marketing language ("simply", "powerful", "robust", "seamless"). Say what happens.
+- Use one name for each concept throughout the docs. Explain a term before relying on it. Use concrete names instead of abstractions.
 - Prefer short paragraphs, descriptive headings, and focused lists.
 - Use tables only when they make comparisons or option references easier to scan.
 - Put commands and source examples in fenced code blocks with the correct language identifier (`bash`, `toml`, `rust`, `json`, etc.).
 - Explain non-obvious arguments, side effects, defaults, and failure modes.
-- Distinguish clearly between required, optional, and conditional behavior.
-- State prerequisites and supported platforms only when verified.
+- Distinguish clearly between required, optional, and conditional behavior. Mark optional steps explicitly.
+- State prerequisites and supported platforms only when verified. Document limits and failure states honestly.
 - Keep implementation details out of introductory pages unless users need them to complete a task.
 - Link to source files or tests when that helps a maintainer verify a technical detail. Prefer a relative source link where GitHub can resolve it.
 
+### Technical procedures
+
+For concrete instructions:
+
+1. Name prerequisites first.
+2. State the goal and the expected outcome.
+3. Give steps in the correct order, one concrete action per step, starting each step with a verb.
+4. Provide necessary commands with correct language tags.
+5. Describe the successful end state so the reader can verify it.
+6. Document relevant error cases, limits, and failure states.
+
 ### Examples and code snippets
 
-Every example must be checked against the current implementation.
+Every example must be checked against the current implementation. Full rules
+for example-driven content, API references, version awareness, and
+GitHub-native interactivity: [`references/api-and-examples.md`](references/api-and-examples.md).
 
 - Do not invent commands or configuration names.
 - Do not present pseudocode as executable code.
 - Include required imports, context, or setup when an example would otherwise be misleading.
+- Every example is syntactically correct, matches the documented version, uses real parameter and config names, and is copyable and reproducible.
+- Show the command and its expected output together, explain the result, and cover common failure cases.
+- No real credentials, private information, or secrets in examples. Use synthetic data.
 - Keep examples focused on one point.
 - Update examples when APIs, names, defaults, or behavior change.
 
 ### Performance documentation
 
 Performance claims require evidence. Include the hardware/software context, command or workload, relevant configuration, and measurement method when available. Separate measured results from estimates and design expectations. Never describe a change as faster without a reproducible comparison or a clearly stated reason.
+
+### Diagrams in technical pages
+
+Every documented pipeline, workflow, or process flow includes a Mermaid diagram beside the textual explanation. The diagram never replaces the explanation: describe the key components, transitions, and decisions in the text. Full diagram rules live in [`references/diagrams.md`](references/diagrams.md).
 
 ## 8. Visual style
 
@@ -224,8 +280,15 @@ Aim for the clean GitHub Markdown appearance used by Weft:
 - A compact Contents list on substantial pages.
 - A Quick links row for long pages.
 - Consistent code fences and terminology.
-- Screenshots or diagrams only when they explain something that text cannot explain as well.
-- Images stored in a predictable location such as `docs/img/`, with relative links.
+- Diagrams for flows; screenshots only when they show something text or diagrams convey worse.
+- Images stored in a predictable location such as `docs/img/`, with relative links and meaningful alt text.
+
+Full visual rules (alerts, SVG assets, screenshots, skimmable hierarchy) live in [`references/diagrams.md`](references/diagrams.md). The short version:
+
+- No emojis or decorative symbols in headings.
+- GitHub alerts only for genuinely important points, max one to two per article.
+- SVG graphics as standalone asset files, no scripts or external resources.
+- Tables and callouts only where they add real value.
 
 Avoid:
 
@@ -234,7 +297,7 @@ Avoid:
 - Huge walls of prose without headings.
 - Overly fragmented pages containing only a few lines.
 - Repeated copies of the same explanation across several files.
-- A custom docs framework or theme unless the project already uses one or there is a concrete requirement for it.
+- A custom docs framework, frontend app, or theme that replaces Markdown as the source — unless the project already uses one or there is a concrete requirement for it. mdBook rendering the same Markdown files is not a replacement; only introduce custom mdBook themes for a concrete visual identity or usability need.
 
 ## 9. Cross-linking and maintenance rules
 
@@ -249,7 +312,9 @@ Whenever a page, file, heading, command, option, or example changes:
 5. Remove links to deleted or obsolete material; do not leave dead navigation behind.
 6. Check capitalization and spelling of filenames, because links can behave differently across operating systems.
 
-Do not silently break inbound links. When renaming a page or a widely referenced heading, update all known references in the same change.
+- Do not silently break inbound links. When renaming a page or a widely referenced heading, update all known references in the same change.
+- Chapter moves or renames also update `SUMMARY.md`; `book.toml` path changes stay consistent with the real directory layout.
+- Pin mdBook and preprocessor versions wherever the book builds automatically; keep custom theme assets under version control; never depend on unspecified global tooling.
 
 ### Maintaining existing documentation
 
@@ -258,39 +323,49 @@ Do not silently break inbound links. When renaming a page or a widely referenced
 - When a feature or architecture changes, update the affected page at the responsible spot; do not create a second page describing the same topic.
 - Remove or correct outdated information in the same change that makes it outdated.
 - Never create parallel or contradictory sources for the same information. One fact lives in exactly one place; everything else links to it.
+- Keep the documented version accurate: name the version or range, note deprecations and migration needs in the same change, and never document an unreleased branch as a release.
+
+### Safety and scope guardrails
+
+- No commits, pushes, deployments, or publications without explicit authorization. Building the book never implies publishing it: no GitHub Pages, no `gh-pages` pushes, no external hosting without a separate explicit request.
+- No secrets, credentials, or real private data in documentation or screenshots.
+- No unnecessary changes to unaffected files.
+- No large rewrites for style alone.
+- Treat documentation changes like normal technical changes: traceable, verifiable, maintainable.
 
 ## 10. Implementation workflow
 
-When asked to create or improve a project's documentation, follow this order:
+When asked to create or improve a project's documentation, follow this order. Each step is self-contained and verifiable before moving on; stop and report instead of guessing when a required fact cannot be verified.
 
 1. **Audit:** inspect source, manifests, tests, examples, existing docs, and current links.
 2. **Map:** identify the intended readers and the smallest useful set of documentation topics.
 3. **Plan:** propose or internally establish the file tree before writing. Avoid creating files without a clear purpose.
-4. **Write the index first:** establish the intended navigation and page responsibilities in `docs/README.md`.
+4. **Write the index first:** establish the intended navigation and page responsibilities in `docs/README.md`; draft the parallel reading order in `docs/SUMMARY.md`.
 5. **Write focused pages:** document verified behavior and add Contents / Quick links where appropriate.
-6. **Connect the pages:** add relative file links and direct heading links at the point where readers need them.
-7. **Update the root README:** add a clear documentation entry point and remove duplicated detail where appropriate.
-8. **Validate:** run the checks below and inspect the final diff.
+6. **Add diagrams:** draw or update the Mermaid diagram for every documented flow; verify it against the implementation.
+7. **Build the book:** create or update `book.toml`, finalize `SUMMARY.md`, wire `mdbook-mermaid` when diagrams exist, and run `mdbook build`. Full rules: [`references/mdbook-integration.md`](references/mdbook-integration.md).
+8. **Connect the pages:** add relative file links and direct heading links at the point where readers need them.
+9. **Update the root README:** add a clear documentation entry point (Markdown index plus how to build the book locally) and remove duplicated detail where appropriate.
+10. **Validate:** run the checks below — including the mdBook section — and inspect the final diff.
 
 Do not rewrite accurate documentation merely to make it look different. Prefer small, justified changes that improve accuracy, discoverability, or maintainability.
 
 ## 11. Validation checklist
 
-Before finishing, verify all applicable items:
+Before finishing, verify all applicable items. Full copy-paste list: [`references/quality-checklist.md`](references/quality-checklist.md).
 
-- [ ] Root README links to the documentation index.
-- [ ] `docs/README.md` links to every maintained documentation page.
-- [ ] Every listed page exists and has a clear purpose.
-- [ ] Every substantial page has a useful Contents section.
-- [ ] Long pages expose the most useful sections through Quick links.
-- [ ] Same-page anchors use the actual GitHub-generated heading slugs.
-- [ ] Cross-page links use correct relative paths and valid fragments.
-- [ ] No links point to missing files, removed headings, or obsolete commands.
-- [ ] Code examples and configuration names match the current implementation.
-- [ ] Performance statements are evidence-based and contextualized.
-- [ ] No duplicated sections or unnecessary placeholder pages were introduced.
-- [ ] `git diff --check` passes.
-- [ ] The final diff contains only intentional documentation changes.
+- [ ] Statements verified against implementation; no invented features or defaults.
+- [ ] Examples show input, command, expected output, and result explanation; outputs verified, failure cases covered, synthetic data only.
+- [ ] Public APIs follow the reference structure (endpoint, auth, params, responses, errors, version); examples use supported languages only.
+- [ ] Documented version or range is stated; deprecations and migrations noted; examples match their version.
+- [ ] One clear main purpose per page; tutorials reach a working result before introducing theory; no mixed Diátaxis types.
+- [ ] Every documented flow has a GitHub-compatible Mermaid diagram matching the text.
+- [ ] Images exist, are correctly linked, and carry meaningful alt text; no decoration-only assets.
+- [ ] Internal links and heading fragments resolve; index lists every maintained page.
+- [ ] `book.toml` is valid and points at the canonical source dir; `SUMMARY.md` lists only existing chapters in a logical order.
+- [ ] `mdbook build` succeeds and search, navigation, diagrams, and images in the HTML output verified — or the missing prerequisite reported honestly with the build unverified.
+- [ ] `git diff --check` passes; diff contains only intentional changes.
+- [ ] Documentation-site builds or checks run where the target project has them. Report only checks actually executed.
 
 If a link cannot be verified automatically, inspect its target manually. Do not claim that links or examples were validated unless they were actually checked.
 
@@ -305,5 +380,9 @@ The target project should have a documentation experience with the same core qua
 - Direct links to headings in other pages.
 - Consistent structure and terminology.
 - Accurate, maintainable technical content.
+- Diagrams that make every documented flow immediately graspable.
+- A buildable mdBook (`book.toml` + `SUMMARY.md`) rendering the same Markdown as a searchable manual with working navigation.
 
 The objective is not to maximize the number of Markdown files. The objective is to make the right information immediately reachable, while keeping the documentation lightweight and native to GitHub.
+
+The final measure is reader effectiveness, not presentation: can readers find what they need, understand the concept, complete the task, verify the result, grasp limits and failure cases, and keep learning without friction. Prioritize correctness, clarity, discoverability, practical usefulness, and maintainability over decoration.
