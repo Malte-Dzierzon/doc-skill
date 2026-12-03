@@ -14,21 +14,6 @@
 
 Agent skill that teaches an AI agent to write professional technical documentation: GitHub-native Markdown as the canonical source, mdBook as the searchable manual over the same files.
 
-## doc-skill stack
-
-| Layer | Software |
-|---|---|
-| Entry point | [`SKILL.md`](SKILL.md) |
-| Binding standard | [`AGENT.md`](AGENT.md) |
-| Structure decisions | [`references/documentation-structure.md`](references/documentation-structure.md) |
-| Anchor mechanics | [`references/markdown-navigation.md`](references/markdown-navigation.md) |
-| Diagrams & visuals | [`references/diagrams.md`](references/diagrams.md) |
-| Examples, APIs, versions | [`references/api-and-examples.md`](references/api-and-examples.md) |
-| Book generation | [`references/mdbook-integration.md`](references/mdbook-integration.md) |
-| Verification | [`references/quality-checklist.md`](references/quality-checklist.md) |
-
----
-
 ## Quick start
 
 Install once, then point your agent at `SKILL.md` with a documentation task.
@@ -42,6 +27,21 @@ Special cases:
 - Local checkout with uncommitted changes: `npx skills add <path-to>/doc-skill -g -y`
 - Update later: `npx skills update doc-skill -g -y`
 - Pin a version by checking out a tag or commit hash before use.
+
+---
+
+## doc-skill stack
+
+| Layer | Software |
+|---|---|
+| Entry point | [`SKILL.md`](SKILL.md) |
+| Binding standard | [`AGENT.md`](AGENT.md) |
+| Structure decisions | [`references/documentation-structure.md`](references/documentation-structure.md) |
+| Anchor mechanics | [`references/markdown-navigation.md`](references/markdown-navigation.md) |
+| Diagrams & visuals | [`references/diagrams.md`](references/diagrams.md) |
+| Examples, APIs, versions | [`references/api-and-examples.md`](references/api-and-examples.md) |
+| Book generation | [`references/mdbook-integration.md`](references/mdbook-integration.md) |
+| Verification | [`references/quality-checklist.md`](references/quality-checklist.md) |
 
 ---
 
