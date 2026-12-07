@@ -327,7 +327,7 @@ Whenever a page, file, heading, command, option, or example changes:
 
 ### Safety and scope guardrails
 
-- No commits, pushes, deployments, or publications without explicit authorization. Building the book never implies publishing it: no GitHub Pages, no `gh-pages` pushes, no external hosting without a separate explicit request.
+- No commits, pushes, deployments, or publications without explicit authorization. Building the book never implies publishing it: no GitHub Pages, no `gh-pages` pushes, no external hosting without a separate explicit request. Exception: a GitHub Pages / `gh-pages` deploy for this book is allowed only with separate explicit user authorization for this repo/book; the default remains build-only and building never implies publishing.
 - No secrets, credentials, or real private data in documentation or screenshots.
 - No unnecessary changes to unaffected files.
 - No large rewrites for style alone.

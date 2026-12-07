@@ -129,6 +129,15 @@ upload HTML as an artifact on docs changes/PRs. Never enable Pages,
 push `gh-pages`, change deployment settings, or publish hosting — building
 is not publishing; deployment needs separate explicit authorization.
 
+### Deployment (opt-in, explicit authorization only)
+
+Only with separate explicit user authorization for this repo/book: deploy
+`book/` to the `gh-pages` branch root via the Pages workflow
+(`.github/workflows/docs.yml`). The default stays build-only. Pins:
+mdBook 0.5.4, mdbook-mermaid 0.17.1. Validate `book/index.html` exists
+before deploying. Trigger paths: `docs/**`, `book.toml`,
+`docs/SUMMARY.md`, `.github/workflows/docs.yml`.
+
 ## 10. Failure handling
 
 mdBook missing: detect, name the exact prerequisite, finish all source
