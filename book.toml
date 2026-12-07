@@ -1,0 +1,15 @@
+[book]
+title = "doc-skill"
+description = "Agent skill that teaches an AI agent to write professional technical documentation: GitHub-native Markdown as the canonical source, mdBook as the searchable manual over the same files."
+language = "en"
+src = "docs"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
+
+[output.html]
+additional-js = ["mermaid.min.js", "mermaid-init.js"]
