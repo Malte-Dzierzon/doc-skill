@@ -6,13 +6,9 @@ files remain the authoritative source; mdBook only renders them.
 
 ## 1. When the book is generated
 
-Automatic default for every substantive documentation task: new docs systems,
-restructures, multi-page additions, and flow documentation.
+Tier-3 codebases (or an explicit user request) only: deep multi-module, multi-crate, or monorepo documentation where searchable HTML navigation earns its maintenance cost.
 
-Skip only when the user requests Markdown-only output, the task is an
-isolated README edit, the project genuinely has a single standalone page, or
-an unresolvable incompatibility forbids mdBook without a second competing
-system. State the reason briefly.
+Tier 1 and Tier 2 stay book-free by default: README plus `docs/` on GitHub is the whole surface. State the skip reason briefly (tier or explicit Markdown-only request).
 
 ## 2. Single source of truth
 

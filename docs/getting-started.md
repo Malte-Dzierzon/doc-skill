@@ -1,6 +1,6 @@
 # Getting started
 
-This tutorial takes you from installing doc-skill to a first verified documentation result on a real project.
+This tutorial takes you from installing doc-skill to a first verified README, docs, or skill polish result on a real project. App code stays untouched.
 
 ## Contents
 
@@ -15,13 +15,13 @@ This tutorial takes you from installing doc-skill to a first verified documentat
 
 ## Outcome
 
-After following this tutorial, the skill is installed globally and an agent has produced or improved one documentation page that traces back to verified project behavior.
+After following this tutorial, the skill is installed globally and an agent has polished one README entry, one documentation page, or one skill surface so that every statement traces back to verified project behavior.
 
 ## Prerequisites
 
 - Node.js with `npx` available on your `PATH`.
 - An AI agent that can read local files and run shell commands.
-- A local checkout of the target project you want to document.
+- A local checkout of the target project you want to polish (README, docs, or skill surfaces).
 
 ## Install the skill
 
@@ -45,13 +45,13 @@ npx skills update doc-skill -g -y
 
 ## Run your first documentation task
 
-Point the agent at `SKILL.md` and state one concrete documentation task. Keep the first task small, for example a single page:
+Point the agent at `SKILL.md` and state one concrete polish task. Keep the first task small, for example a single entry or page:
 
 ```text
-Read SKILL.md and add a usage page for this project under docs/.
+Read SKILL.md and polish the root README entry point for this project without duplicating docs/.
 ```
 
-The agent then works through the operating loop: it audits the project sources, maps readers and topics, plans the file tree, writes the page, adds a diagram when the page documents a flow, books the result, connects the page with relative links, and validates the change.
+The agent then works through the operating loop: it audits the repo surfaces (README, docs, skills, plus source as evidence), triages the tier, maps readers and topics, plans the file tree, writes the index and the page, adds a diagram when the page documents a flow, connects the page with relative links, and validates the change. Only large Tier-3 codebases add a book step. App code is never modified.
 
 ## Check the result
 
@@ -63,7 +63,7 @@ Confirm three things before you continue:
 
 ## Understand the core concepts
 
-doc-skill treats GitHub-native Markdown as the canonical source and renders the same files as a searchable mdBook manual. The binding standard is `AGENT.md`: it wins over every other instruction on conflict. Each page serves exactly one Diataxis purpose, and one fact lives in exactly one place while every other page links to it.
+doc-skill treats GitHub-native Markdown as the canonical source. For large Tier-3 codebases the same files can additionally render as a searchable mdBook manual. The binding standard is `AGENT.md`: it wins over every other instruction on conflict. Each page serves exactly one Diataxis purpose, one fact lives in exactly one place, and the tier decides the depth: Tier 1 stays lean, Tier 2 gets a lean README plus `docs/`, Tier 3 adds a book. App code is out of scope.
 
 ## First documentation flow
 
@@ -74,13 +74,13 @@ flowchart TD
     install[Install the skill] --> point[Point the agent at SKILL.md with a task]
     point --> audit[Audit the target project]
     audit --> write[Write the documentation page]
-    write --> build[Build the book]
-    build --> verify{Fact verifiable?}
+    write --> link[Connect pages with links]
+    link --> verify{Fact verifiable?}
     verify -->|Yes| done[Report the verified result]
     verify -->|No| stop[Stop and report the gap]
 ```
 
 ## Next steps
 
-- [Usage](usage.md) — solve concrete documentation tasks step by step.
-- [Architecture](architecture.md) — understand the standard, the operating loop, and the references.
+- [Usage](usage.md) — solve README, docs, and skill-review tasks step by step.
+- [Architecture](architecture.md) — understand the standard, the operating loop, tiers, and references.

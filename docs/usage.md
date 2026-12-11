@@ -1,23 +1,40 @@
 # Usage
 
-This guide shows how to solve four concrete documentation tasks with doc-skill.
+This guide shows how to solve seven concrete repository-polish tasks with doc-skill. App code stays untouched.
 
 ## Contents
 
 1. [Prerequisites](#prerequisites)
-2. [Add a new page](#add-a-new-page)
-3. [Document a flow with a diagram](#document-a-flow-with-a-diagram)
-4. [Repair navigation and links](#repair-navigation-and-links)
-5. [Generate the mdBook](#generate-the-mdbook)
-6. [Command and API surface](#command-and-api-surface)
-7. [Generic task flow](#generic-task-flow)
-8. [See also](#see-also)
+2. [Polish the README entry](#polish-the-readme-entry)
+3. [Add a new page](#add-a-new-page)
+4. [Document a flow with a diagram](#document-a-flow-with-a-diagram)
+5. [Repair navigation and links](#repair-navigation-and-links)
+6. [Review an agent skill](#review-an-agent-skill)
+7. [Improve the skill](#improve-the-skill)
+8. [Generate the mdBook](#generate-the-mdbook)
+9. [Command and API surface](#command-and-api-surface)
+10. [Generic task flow](#generic-task-flow)
+11. [See also](#see-also)
 
 ## Prerequisites
 
 - doc-skill is installed; see [Getting started](getting-started.md) for the installation steps.
 - The agent has read `SKILL.md` and the binding standard `AGENT.md`.
-- You work from a local checkout of the target project, so the agent can audit sources, manifests, tests, and existing docs.
+- You work from a local checkout of the target project, so the agent can audit README, docs, and skill surfaces, using sources and manifests as evidence. App code is never modified.
+
+## Polish the README entry
+
+1. Ask the agent to triage the tier and read the root README together with `docs/README.md`.
+2. Let the agent cut anything that duplicates a `docs/` page and keep exactly one prominent Documentation link.
+3. Let the agent verify every link target and every command.
+
+```text
+Read SKILL.md and polish the root README entry point without duplicating docs/.
+```
+
+**Expected outcome:** the README answers in under a minute what the project is, where the docs start, and how to reach first success — with no invented URLs.
+
+**If it fails:** the README still duplicates deep docs or links at a missing file; keep the entry and link the detail instead.
 
 ## Add a new page
 
@@ -55,7 +72,33 @@ Read SKILL.md and add a docs page about <topic> for this project.
 
 **If it fails:** a renamed page or heading still has inbound links pointing at the old name; search for the old name and update every reference in the same change.
 
+## Review an agent skill
+
+1. Point the agent at `SKILL.md`, `AGENT.md`, and the affected `references/` file.
+2. Let the agent check frontmatter, triggers, binding order, one-fact-one-place, navigation, and guardrails (no app-code changes, no silent behavior-changing rewrites).
+3. Let the agent propose at most one concrete delta and wait for approval before touching prompts.
+
+```text
+Read SKILL.md and review the agent skill surfaces for clarity and verifiability.
+```
+
+**Expected outcome:** explicit triggers, one binding standard, no duplicated rules, and consistent README → `docs/` navigation.
+
+**If it fails:** a rule lives in two places or a trigger is missing; consolidate the fact and link the rest.
+
+## Improve the skill
+
+1. Ask for the self-improvement loop explicitly, or point at the §11 checklist failure the skill caused.
+2. Let the agent read [`references/self-improvement.md`](../references/self-improvement.md) and output one `Observation / Expected / Delta` proposal.
+3. Approve or reject the single delta; the agent applies it only after approval and logs the lesson in the same file.
+
+**Expected outcome:** one proposed change with file and concrete edit, then — after approval — an applied change plus a dated entry in the lessons log.
+
+**If it fails:** the agent proposes more than one delta or rewrites skill files without approval; reject it and ask for the single-delta format again.
+
 ## Generate the mdBook
+
+Tier-3 codebases (or explicit request) only: smaller projects stay book-free.
 
 1. Ask the agent to create or update `book.toml` and `SUMMARY.md` over the same canonical Markdown files.
 2. Let the agent run the local build:
@@ -73,11 +116,11 @@ mdbook serve
 
 **Expected outcome:** `mdbook build` succeeds and the HTML output shows working navigation, search, and diagrams.
 
-**If it fails:** read the build error, fix the named file, and rebuild; see [Troubleshooting](troubleshooting.md) for common documentation and book build problems.
+**If it fails:** read the build error, fix the named file, and rebuild; see [Troubleshooting](troubleshooting.md) for common documentation problems.
 
 ## Command and API surface
 
-doc-skill exposes no genuine CLI or API surface: there are no commands, flags, or endpoints to reference. The only commands you run directly are the skill installation commands and the local mdBook commands shown above; see [Development](development.md) for the mdBook commands and the contribution workflow.
+doc-skill exposes no genuine CLI or API surface: there are no commands, flags, or endpoints to reference. The only command you run directly is the skill installation command; book builds belong to Tier-3 target projects (see [Generate the mdBook](#generate-the-mdbook) above).
 
 ## Generic task flow
 
@@ -95,6 +138,6 @@ flowchart TD
 
 ## See also
 
-- [Getting started](getting-started.md) — install the skill and reach a first working documentation result.
-- [Architecture](architecture.md) — understand the standard, the operating loop, and the references.
+- [Getting started](getting-started.md) — install the skill and reach a first verified polish result.
+- [Architecture](architecture.md) — understand the standard, the operating loop, tiers, and references.
 - [Troubleshooting](troubleshooting.md) — diagnose common documentation and book build problems.

@@ -7,7 +7,7 @@ Decision aid for §3 of `AGENT.md`. It adds no new rules; it helps you choose th
 ```text
 docs/
 ├── README.md              # index, always required
-├── SUMMARY.md             # book reading order, with substantive docs
+├── SUMMARY.md             # Tier-3 book reading order (Tier 3 only)
 ├── getting-started.md     # installation + first success
 ├── usage.md               # common workflows
 ├── architecture.md        # components, data flow
@@ -57,4 +57,4 @@ exhaustive detail into later sections. `performance.md` mixes explanation
 
 - One maintained version → document it plainly, no version-switching machinery. Multiple supported versions → state the version or range each instruction applies to.
 - A glossary page only when the project introduces enough specialized terminology to justify one; otherwise explain terms where they first appear.
-- `docs/SUMMARY.md` derives from the kept page set: every maintained page gets a chapter slot in reading order; merged or omitted pages get none. File moves update the summary in the same change.
+- With a Tier-3 book, `docs/SUMMARY.md` derives from the kept page set: every maintained page gets a chapter slot in reading order; merged or omitted pages get none. File moves update the summary in the same change.

@@ -1,14 +1,17 @@
 # Quality checklist
 
-Copy-paste verification for §11 of `AGENT.md`. Check all applicable items before finishing documentation work.
+Copy-paste verification for §11 of `AGENT.md`. Check all applicable items before finishing README, docs, or skill polish work.
 
 ## Navigation
 
 - [ ] Root README links to the documentation index.
+- [ ] Root README is a concise entry point: no duplicated `docs/` content, one prominent docs link, no invented published URL.
 - [ ] `docs/README.md` links to every maintained page, with one-line purpose each.
 - [ ] Every listed page exists; no links to missing files or removed headings.
 - [ ] Substantial pages have a Contents section; long pages add Quick links.
 - [ ] Same-page anchors match GitHub-generated slugs; cross-page links use correct relative paths and valid fragments.
+- [ ] Skill changes update `SKILL.md` triggers, the `references/` list, and the docs index in the same change.
+- [ ] Self-improvement change, where triggered, proposes one delta, waits for approval, and logs the approved lesson in `self-improvement.md`.
 - [ ] No dead image paths.
 
 ## Content
@@ -16,6 +19,7 @@ Copy-paste verification for §11 of `AGENT.md`. Check all applicable items befor
 - [ ] Each page has one H1, a scope sentence, and exactly one main topic.
 - [ ] Each page's first sentence answers its purpose (answer-first).
 - [ ] Page matches its declared Diátaxis purpose; no mixed how-to and explanation on one page.
+- [ ] How-to pages stay on rails: background concepts get one sentence plus a link to an Explanation or Reference page, not a full digression.
 - [ ] Examples and configuration names verified against current source, tests, or manifests.
 - [ ] No invented flags, defaults, keys, endpoints, features, or compatibility claims.
 - [ ] Unverifiable statements marked as unknown, not stated as fact.
@@ -50,6 +54,8 @@ Copy-paste verification for §11 of `AGENT.md`. Check all applicable items befor
 
 - [ ] No secrets, credentials, or personal data in text, code, or screenshots.
 - [ ] No commits, pushes, deployments, or publications made without authorization.
+- [ ] App code untouched: no implementation, test, or build-logic changes; builds and checks ran for verification only.
+- [ ] No silent skill or prompt rewrites that change runtime behavior without explicit user approval.
 - [ ] Diff contains only intentional documentation changes.
 
 ## Maintenance and tools
@@ -57,11 +63,14 @@ Copy-paste verification for §11 of `AGENT.md`. Check all applicable items befor
 - [ ] Existing accurate content preserved and improved in place.
 - [ ] Changed headings, files, commands, or options updated in README, index, Contents, Quick links, and cross-page links.
 - [ ] No parallel or contradictory sources for the same fact.
+- [ ] Approved skill lessons live only in `self-improvement.md`; no parallel lessons file.
+- [ ] Tier matches reality: Tier 1 README self-contained, Tier 2/3 README is a lean entry plus `docs/` or book.
 - [ ] `git diff --check` passes.
 - [ ] Ran available automated checks and reported actual results: `markdownlint-cli2`, `lychee`, `Vale`, `skills-ref validate` (only what is installed or sensibly integrable; no new dependencies for a check alone).
 
-## mdBook
+## mdBook (Tier-3 books only)
 
+Only checked where a Tier-3 book exists; Tier 1 and Tier 2 skip this section.
 - [ ] `book.toml` exists, is valid, and points at the canonical source directory; `create-missing = false`.
 - [ ] `SUMMARY.md` exists; every chapter points to an existing file; no empty or fictional chapters; order is a logical reading progression.
 - [ ] Every meaningful documentation page is either a chapter or has a stated reason for exclusion.

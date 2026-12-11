@@ -1,21 +1,20 @@
 # Documentation
 
-This index covers the complete doc-skill manual: what the skill does and how to use it on a target project.
+This index covers the complete doc-skill manual: how to polish README entry points, `docs/` systems, and agent skills / system prompts on a target project — without touching app code.
 
 ## Start here
 
-- [Getting started](getting-started.md) — install the skill and reach a first working documentation result.
-- [Usage](usage.md) — solve concrete documentation tasks step by step.
+- [Getting started](getting-started.md) — install the skill and reach a first verified polish result.
+- [Usage](usage.md) — solve README, docs, and skill-review tasks step by step.
 
 ## Internals
 
-- [Architecture](architecture.md) — how the skill standard, operating loop, and references fit together.
+- [Architecture](architecture.md) — how the standard, operating loop, tiers, references, and the self-improvement loop fit together.
 
 ## Operations
 
-- [Development](development.md) — build the manual locally and contribute changes.
-- [Troubleshooting](troubleshooting.md) — diagnose common documentation and book build problems.
-- [LaTeX export](latex-export.md) — generate optional print-ready PDF output while keeping Markdown canonical.
+- [Development](development.md) — check changes and contribute updates.
+- [Troubleshooting](troubleshooting.md) — diagnose common documentation problems.
 
 ## Reference
 
