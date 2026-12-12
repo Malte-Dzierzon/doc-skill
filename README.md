@@ -36,4 +36,12 @@ Special cases:
 
 ## Development
 
-See [Development](docs/development.md) for the local build and contribution path. Binding polish rules (one fact in one place, no invented flags, defaults, features, or URLs, no app-code changes) live in [AGENT.md](AGENT.md); [Usage](docs/usage.md) and [Architecture](docs/architecture.md) apply them.
+See [Development](docs/development.md) for checking changes and the contribution path. Binding polish rules (one fact in one place, no invented flags, defaults, features, or URLs, no app-code changes) live in [AGENT.md](AGENT.md); [Usage](docs/usage.md) and [Architecture](docs/architecture.md) apply them.
+
+## AI disclaimer
+
+This repository was generated with agentic coding assistance inside the omai harness. Errors may remain — please open an issue if you spot one.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

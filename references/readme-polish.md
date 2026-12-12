@@ -19,15 +19,15 @@ Tier rule: Tier 1 (single package, no `docs/`): README may stay self-contained. 
 
 ## AI disclaimer
 
-Include this section by default, second-to-last, directly above the license. Match the repository's documentation language. Default text:
+Include this section by default, second-to-last, directly above the license. One short paragraph: what generated the repository, inside which harness — nothing more. Fill `{{harness}}` from verified context only; never invent it, never name a model.
 
 ```markdown
 ## AI disclaimer
 
-This documentation was created with AI assistance. While care was taken to verify content against the source, errors may remain — please open an issue if you spot one.
+This repository was generated with agentic coding assistance inside the {{harness}} harness. Errors may remain — please open an issue if you spot one.
 ```
 
-Omit it only on explicit project request. Adapt the last sentence to the project's actual feedback channel; never invent review or support claims the project cannot honor.
+Omit it only on explicit project request. Adapt the last sentence to the project's actual feedback channel.
 
 ## What does not belong there
 
