@@ -6,6 +6,7 @@ Copy-paste verification for §11 of `AGENT.md`. Check all applicable items befor
 
 - [ ] Root README links to the documentation index.
 - [ ] Root README is a concise entry point: no duplicated `docs/` content, one prominent docs link, no invented published URL.
+- [ ] README ends with the AI disclaimer followed by the license.
 - [ ] `docs/README.md` links to every maintained page, with one-line purpose each.
 - [ ] Every listed page exists; no links to missing files or removed headings.
 - [ ] Substantial pages have a Contents section; long pages add Quick links.

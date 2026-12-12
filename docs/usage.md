@@ -27,6 +27,7 @@ This guide shows how to solve seven concrete repository-polish tasks with doc-sk
 1. Ask the agent to triage the tier and read the root README together with `docs/README.md`.
 2. Let the agent cut anything that duplicates a `docs/` page and keep exactly one prominent Documentation link.
 3. Let the agent verify every link target and every command.
+4. Confirm the page ends with the AI disclaimer followed by the license (detail: [`references/readme-polish.md`](../references/readme-polish.md)).
 
 ```text
 Read SKILL.md and polish the root README entry point without duplicating docs/.

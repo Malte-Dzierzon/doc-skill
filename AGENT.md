@@ -117,14 +117,17 @@ For Tier 2 and Tier 3 initial builds, present the detected tier and the proposed
 
 The root `README.md` is the project landing page, not the full manual.
 
-It should normally contain:
+It should normally follow this order from top to bottom:
 
-1. Project name and a concise description.
-2. A compact set of useful links: Documentation, Getting started, Usage, Architecture, and relevant external resources.
-3. What the project does and its main capabilities, based only on verified behavior.
-4. A short installation/build/use path that gets a new user to a working result.
-5. A short development or contribution entry point, if relevant.
-6. License and other essential project metadata, if known.
+1. Project name (H1) and a concise description.
+2. Badges and tags (build, version, license) — verified states only, no decoration.
+3. Banner image (optional, at most one, with meaningful alt text).
+4. What the project does and its main capabilities, based only on verified behavior.
+5. Documentation entry: links to Documentation, Getting started, Usage, Architecture, and relevant external resources.
+6. A short installation/build/use path that gets a new user to a working result.
+7. A short development or contribution entry point, if relevant.
+8. AI disclaimer (default, second-to-last).
+9. License and other essential project metadata, if known (last).
 
 Add one prominent link to [`docs/`](docs/README.md) or directly to [`Documentation`](docs/README.md). Do not duplicate entire documentation pages in the root README. When the project has a Tier-3 book, also add a book entry: how to build locally (`mdbook serve` after installing mdBook and any wired preprocessor) plus a link to the raw Markdown index. Never invent a published book URL. Full entry-point rules: [`references/readme-polish.md`](references/readme-polish.md).
 

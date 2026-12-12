@@ -4,20 +4,37 @@ Rules for §4 of `AGENT.md`: root README as entry point, not a second manual.
 
 ## What belongs in the root README
 
-1. Project name and one concise verified description.
-2. A compact link set: Documentation, Getting started, Usage, Architecture, plus real external resources.
-3. What the project does and its main capabilities — verified behavior only.
-4. One short install / build / use path to a first working result.
-5. One short development or contribution entry point, if relevant.
-6. License and essential metadata, if known.
-7. One prominent docs entry: link to `docs/README.md`.
-Tier rule: Tier 1 (single package, no `docs/`): README may stay self-contained. Tier 2 (multi-module, no book): shrink README to elevator pitch + quickstart + link hub into `docs/`. Tier 3 (book exists): add the book entry next to it. Every redundancy between README and deep docs drifts — cut it.
+Order from top to bottom:
+
+1. Project name (H1) and one concise verified description.
+2. Badges and tags — verified states only (build, version, license), no decorative badges.
+3. Banner (optional, at most one image with meaningful alt text).
+4. What the project does and its main capabilities — verified behavior only.
+5. One prominent docs entry: link to `docs/README.md` (plus Tier-3 book entry where a book exists).
+6. One short install / build / use path to a first working result.
+7. One short development or contribution entry point, if relevant.
+8. AI disclaimer (default, second-to-last) — see below.
+9. License and essential metadata, if known (last).
+Tier rule: Tier 1 (single package, no `docs/`): README may stay self-contained. Tier 2 (multi-module, no book): shrink README to elevator pitch + quickstart + link hub into `docs/`. Tier 3 (book exists): add the book entry next to the docs entry. Every redundancy between README and deep docs drifts — cut it.
+
+## AI disclaimer
+
+Include this section by default, second-to-last, directly above the license. Match the repository's documentation language. Default text:
+
+```markdown
+## AI disclaimer
+
+This documentation was created with AI assistance. While care was taken to verify content against the source, errors may remain — please open an issue if you spot one.
+```
+
+Omit it only on explicit project request. Adapt the last sentence to the project's actual feedback channel; never invent review or support claims the project cannot honor.
 
 ## What does not belong there
 
 - Duplicated `docs/` pages or long guides.
 - Invented published book URLs. Without a deployment, point at the raw Markdown index (Tier-3 book: local `mdbook serve`).
 - Decorative badges, marketing language (`simply`, `powerful`, `robust`, `seamless`), or filler introductions.
+- A missing AI disclaimer without explicit opt-out.
 - Commands, flags, defaults, or options that are not verified in source, manifests, or tests.
 
 ## Polish procedure
